@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>எப்போதும் வென்றான் | டிஜிட்டல் கிராமம்</title>
+<title>எப்போதும் வென்றான் (Eppodumvendran) கிராமம் | ரேஷன் கடை, 100 நாள் வேலை, மக்கள் சேவை</title>
+<meta name="description" content="எப்போதும் வென்றான் (Eppodumvendran) கிராம தகவல் தளம்: ரேஷன் கடை நிலவரம், 100 நாள் வேலை அறிவிப்பு, மக்கள் சேவைகள், குறைகள் பதிவு.">
+<link rel="canonical" href="https://eppodumvendran.github.io/">
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <style>
@@ -123,6 +125,14 @@ body{padding-bottom:90px}
 <nav><a href="#home">முகப்பு</a><a href="#notice">அறிவிப்பு</a><a href="#work100">100 நாள் வேலை</a><a href="#services">மக்கள் சேவைகள்</a><a href="#complaints">குறைகள்</a><a href="#contact">தொடர்பு</a></nav>
 <div class="container">
 
+<section class="section"><div class="card" style="text-align:center">
+<h2 class="section-title">🤝 மக்கள் குறை உதவி</h2>
+<h3 style="font-size:28px;color:var(--kum)">K.A.Kannan BE(CSE)</h3>
+<p style="font-size:18px;font-weight:800;color:var(--leaf)">“அனைத்து மக்களுக்கும் அனைத்து சேவை உதவிகளும் இலவசமாகக் கிடைக்க வேண்டும் என்பதே எங்கள் நோக்கம்.”</p>
+<p>உங்கள் குறைகளை WhatsApp மூலம் நேரடியாகத் தெரிவியுங்கள்.</p>
+<a href="#complaints" class="submit-btn" style="display:block;text-decoration:none">📩 குறையைப் பதிவு செய்ய</a>
+</div></section>
+
 <section class="section" id="notice">
 <h2 class="section-title">📢 கிராம அறிவிப்பு</h2><p class="section-subtitle">முக்கியமான கிராம தகவல்கள்</p>
 <div class="card">
@@ -190,7 +200,7 @@ body{padding-bottom:90px}
 <section id="contact"><div class="contact-card"><h3>📞 மக்கள் உதவி மையம்</h3><p>உங்கள் தேவையை website மூலம் பதிவு செய்யலாம்.</p><p>Admin உங்களை தொடர்பு கொண்டு தேவையான உதவியை வழங்குவார்.</p></div></section>
 </div>
 <div id="imageViewer" class="image-viewer" onclick="closeImage()"><span class="close-image">×</span><img id="fullImage" src="" alt="படம்"></div>
-<footer>© 2026 எப்போதும் வென்றான்<br>டிஜிட்டல் கிராமம் • மக்கள் சேவை தகவல் தளம்</footer>
+<footer>© 2026 எப்போதும் வென்றான் (Eppodumvendran)<br>நடத்துபவர்: K.A.Kannan BE(CSE)<br>டிஜிட்டல் கிராமம் • மக்கள் சேவை தகவல் தளம்</footer>
 <script>
 firebase.initializeApp({apiKey:"AIzaSyBtxWNAnHzrk01YPzVK_nRiHLNzm14PXZL4",authDomain:"eppodumvendran-6ec03.firebaseapp.com",projectId:"eppodumvendran-6ec03",storageBucket:"eppodumvendran-6ec03.firebasestorage.app",messagingSenderId:"513792288955",appId:"1:513792288955:web:e81dc1a0464a983b65a19e",measurementId:"G-70RXWHJJSN"});
 const db=firebase.firestore();
@@ -249,7 +259,7 @@ function submitRequest(){
   const name=val("userName"),phone=val("userPhone");if(!validPerson(name,phone))return;
   save("villageRequests",{name,phone,service:$("requestTitle").innerText});show("successMessage");sendWhatsApp(["புதிய கோரிக்கை","சேவை: "+$("requestTitle").innerText,"பெயர்: "+name,"மொபைல்: "+phone]);$("userName").value=$("userPhone").value="";
 }
-function sendWhatsApp(lines){location.href="https://wa.me/918438489060?text="+encodeURIComponent(lines.join("\n"));}
+function sendWhatsApp(lines){location.href="https://wa.me/918438489060?text="+encodeURIComponent(["எண்: EV-"+Date.now().toString().slice(-8),...lines].join("\n"));}
 let selectedComplaint="";
 function selectComplaint(el,type){document.querySelectorAll(".complaint-type").forEach(i=>i.classList.remove("active"));el.classList.add("active");selectedComplaint=type;}
 function submitComplaint(){
