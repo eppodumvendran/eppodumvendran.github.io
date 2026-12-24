@@ -140,7 +140,7 @@ body{padding-bottom:90px}
 <div class="poster" id="noticePoster"><div class="placeholder">📸<br><strong>Admin அறிவிப்பு படம் இங்கே வரும்</strong></div></div>
 <div class="ration-quick-card"><div class="ration-quick-title">🏪 ரேஷன் கடை நிலவரம்</div><div id="rationTodayDate" class="ration-today-date"></div><div id="rationQuickStatus"></div></div>
 <details class="admin-login">
-<summary>🔐 Admin Login</summary><br>
+<summary>🔐 ரேஷன் ஊழியர் Login</summary><br>
 <input id="adminUsername" class="admin-input" type="email" placeholder="Admin Email">
 <input id="adminPassword" class="admin-input" type="password" placeholder="Password">
 <button class="admin-login-btn" onclick="adminLogin()">🔐 Login</button>
@@ -153,9 +153,6 @@ body{padding-bottom:90px}
 </div>
 <button class="admin-btn pending-btn" style="margin-top:10px" onclick="setRationStatus('pending')">⚪ நிலவரம் புதுப்பிக்கப்படவில்லை</button>
 <div id="rationUpdatedTime" class="admin-updated"></div>
-<div class="admin-title">⛏️ 100 நாள் வேலை Poster</div>
-<input id="workFile" class="admin-input" type="file" accept="image/*">
-<button id="workUploadBtn" class="admin-login-btn" onclick="uploadWorkPoster()">📤 Poster பதிவேற்று</button>
 <button class="admin-btn pending-btn" style="margin-top:14px" onclick="adminLogout()">🚪 Logout</button>
 </div></div>
 </details>
@@ -167,6 +164,19 @@ body{padding-bottom:90px}
 <div class="card">
 <div id="workDate" class="ration-today-date"></div>
 <div class="poster" id="workPoster"><div class="placeholder">📸<br><strong>100 நாள் வேலை Poster</strong><br><small>Admin படம் upload செய்ததும் இங்கே தெரியும்</small></div></div>
+<details class="admin-login">
+<summary>🔐 100 நாள் பணியாளர் Login</summary><br>
+<input id="workEmail" class="admin-input" type="email" placeholder="பணியாளர் Email">
+<input id="workPassword" class="admin-input" type="password" placeholder="Password">
+<button class="admin-login-btn" onclick="adminLogin('workEmail','workPassword')">🔐 Login</button>
+<div id="workMessage" class="login-message"></div>
+<div id="workPanel" style="display:none;margin-top:12px"><div class="admin-panel">
+<div class="admin-title">⛏️ 100 நாள் வேலை Poster</div>
+<input id="workFile" class="admin-input" type="file" accept="image/*">
+<button id="workUploadBtn" class="admin-login-btn" onclick="uploadWorkPoster()">📤 Poster பதிவேற்று</button>
+<button class="admin-btn pending-btn" style="margin-top:14px" onclick="adminLogout()">🚪 Logout</button>
+</div></div>
+</details>
 <details class="admin-login"><summary>📂 முந்தைய வார அறிவிப்புகள்</summary><div id="oldWork"><p>முந்தைய அறிவிப்புகள் இல்லை.</p></div></details>
 </div>
 </section>
@@ -212,16 +222,16 @@ const auth=firebase.auth();
 const ADMIN_UIDS=["1CNTU1jxTSMWkb7meHnOZrdRWEU2","1q0hXlbbTrYCrBZuSXmbKgUC23o2"];
 const $=id=>document.getElementById(id), val=id=>$(id).value.trim(), show=(id,d="block")=>$(id).style.display=d;
 const scrollTo_=id=>$(id).scrollIntoView({behavior:"smooth"});
-function message(text,ok){$("loginMessage").style.color=ok?"#16a34a":"#dc2626";$("loginMessage").innerText=text;}
-function adminLogin(){
-  auth.signInWithEmailAndPassword(val("adminUsername"),$("adminPassword").value)
-  .then(()=>{$("adminPassword").value="";})
+function message(text,ok){["loginMessage","workMessage"].forEach(id=>{$(id).style.color=ok?"#16a34a":"#dc2626";$(id).innerText=text;});}
+function adminLogin(emailId="adminUsername",passId="adminPassword"){
+  auth.signInWithEmailAndPassword(val(emailId),$(passId).value)
+  .then(()=>{$(passId).value="";})
   .catch(()=>message("❌ Email அல்லது Password தவறாக உள்ளது."));
 }
 function adminLogout(){auth.signOut().then(()=>message("Admin Logout செய்யப்பட்டது.",true));}
 auth.onAuthStateChanged(user=>{
   const ok=!!user&&ADMIN_UIDS.includes(user.uid);
-  show("adminPanel",ok?"block":"none");
+  show("adminPanel",ok?"block":"none");show("workPanel",ok?"block":"none");
   if(ok)message("✅ Admin Login செய்யப்பட்டுள்ளது.",true);
   else if(user)message("❌ இந்தக் கணக்குக்கு Admin அனுமதி இல்லை.");
 });
