@@ -171,7 +171,7 @@ body{padding-bottom:90px}
 <div class="form-group"><label for="userName">உங்கள் பெயர் *</label><input id="userName" type="text" placeholder="பெயரை உள்ளிடவும்" ></div>
 <div class="form-group"><label for="userPhone">மொபைல் எண் *</label><input id="userPhone" type="tel" placeholder="10 இலக்க மொபைல் எண்" maxlength="10"></div>
 <button class="submit-btn" onclick="submitRequest()">📩 உதவி கோருக</button>
-<div id="successMessage" class="success">✅ உங்கள் கோரிக்கை பதிவு செய்யப்பட்டது.<br><br>Admin உங்களை தொடர்பு கொள்வார்.</div>
+<div id="successMessage" class="success">📲 WhatsApp-ல் Send அழுத்தினால் உங்கள் கோரிக்கை Admin-க்கு செல்லும்.</div>
 </div>
 </div>
 
@@ -183,7 +183,7 @@ body{padding-bottom:90px}
 <div class="form-group"><label for="complaintPhone">மொபைல் எண் *</label><input id="complaintPhone" type="tel" placeholder="10 இலக்க மொபைல் எண்" maxlength="10"></div>
 <div class="form-group"><label for="complaintDetails">பிரச்சினை விவரம் *</label><textarea id="complaintDetails" rows="4" placeholder="பிரச்சினையை எழுதுங்கள்"></textarea></div>
 <button class="submit-btn" onclick="submitComplaint()">📩 குறையை பதிவு செய்யவும்</button>
-<div id="complaintSuccess" class="success">✅ உங்கள் குறை பதிவு செய்யப்பட்டது.<br><br>Admin பரிசீலித்து உங்களை தொடர்பு கொள்வார்.</div>
+<div id="complaintSuccess" class="success">📲 WhatsApp-ல் Send அழுத்தினால் உங்கள் குறை Admin-க்கு செல்லும்.</div>
 </div>
 </section>
 
@@ -247,8 +247,9 @@ function validPerson(name,phone){
 function save(key,data){const list=JSON.parse(localStorage.getItem(key)||"[]");list.push({...data,date:new Date().toLocaleString("ta-IN")});localStorage.setItem(key,JSON.stringify(list));}
 function submitRequest(){
   const name=val("userName"),phone=val("userPhone");if(!validPerson(name,phone))return;
-  save("villageRequests",{name,phone,service:$("requestTitle").innerText});show("successMessage");$("userName").value=$("userPhone").value="";
+  save("villageRequests",{name,phone,service:$("requestTitle").innerText});show("successMessage");sendWhatsApp(["புதிய கோரிக்கை","சேவை: "+$("requestTitle").innerText,"பெயர்: "+name,"மொபைல்: "+phone]);$("userName").value=$("userPhone").value="";
 }
+function sendWhatsApp(lines){location.href="https://wa.me/918438489060?text="+encodeURIComponent(lines.join("\n"));}
 let selectedComplaint="";
 function selectComplaint(el,type){document.querySelectorAll(".complaint-type").forEach(i=>i.classList.remove("active"));el.classList.add("active");selectedComplaint=type;}
 function submitComplaint(){
@@ -256,7 +257,7 @@ function submitComplaint(){
   const name=val("complaintName"),phone=val("complaintPhone"),details=val("complaintDetails");
   if(!validPerson(name,phone))return;
   if(!details){alert("பிரச்சினை விவரத்தை எழுதுங்கள்.");return;}
-  save("villageComplaints",{name,phone,type:selectedComplaint,details});show("complaintSuccess");
+  save("villageComplaints",{name,phone,type:selectedComplaint,details});show("complaintSuccess");sendWhatsApp(["புதிய குறை","வகை: "+selectedComplaint,"பெயர்: "+name,"மொபைல்: "+phone,"விவரம்: "+details]);
   $("complaintName").value=$("complaintPhone").value=$("complaintDetails").value="";
 }
 function openImage(src){$("fullImage").src=src;show("imageViewer","flex");}
